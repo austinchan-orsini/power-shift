@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power Shift</title>
+  <meta name="description" content="Where Boston's electricity comes from today, and three ways it could change by 2050.">
+  <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="intro">
+  <div class="wrap">
+    <h1 class="wordmark">Power Shift</h1>
+    <p class="dek">Where Boston's electricity comes from today, and three ways it could change by 2050.</p>
+  </div>
+
+  <section class="guess wrap" aria-labelledby="guess-heading">
+    <h2 id="guess-heading" class="guess__question">In 2025, how much of New England's electricity came from burning natural gas?</h2>
+    <p class="guess__hint">Drag the handle to guess.</p>
+
+    <div class="guess__bar" id="guess-bar" role="slider" tabindex="0"
+         aria-label="Your guess for natural gas's share of New England's electricity in 2025"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" aria-valuetext="30 percent">
+      <div class="guess__fill" id="guess-fill"></div>
+      <div class="guess__reveal" id="guess-reveal" aria-hidden="true"></div>
+      <div class="guess__handle" id="guess-handle">
+        <span class="guess__value" id="guess-value">30%</span>
+      </div>
+    </div>
+    <div class="guess__scale" aria-hidden="true">
+      <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+    </div>
+
+    <div class="guess__actions">
+      <button type="button" class="btn" id="guess-button">Check my guess</button>
+    </div>
+    <p class="guess__result" id="guess-result" aria-live="polite"></p>
+  </section>
+</header>
+
+<main>
+
+<section class="story" aria-label="Where the power comes from, today and in 2050">
+  <div class="story__stage" id="stage" data-layer="map">
+    <div class="stage__caption" id="stage-caption" aria-hidden="true">
+      <span class="stage__year" id="caption-year">2025</span>
+      <span class="stage__line" id="caption-line">44% carbon-free, 24.6 million tons of CO<sub>2</sub></span>
+    </div>
+    <div class="layer layer--map" id="story-map" role="img" aria-label="Map of New England power plants"></div>
+    <div class="layer layer--mix" id="story-mix"></div>
+    <div class="layer layer--co2" id="story-co2"></div>
+  </div>
+
+  <div class="story__steps">
+    <article class="step" data-step="region" data-layer="map">
+      <div class="step__text">
+        <h2>Boston doesn't make its own power</h2>
+        <p>When you charge your phone in Boston, the electricity might come from a dam in Maine, a nuclear plant in Connecticut, or a gas plant in Rhode Island. All six New England states share one power grid. A nonprofit called ISO New England runs it and decides which plants run, all day, every day.</p>
+        <p>Each circle on the map is one of the region's <span data-fill="plantCount">1,448</span> power plants. A bigger circle means more power.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="nuclear" data-layer="map">
+      <div class="step__text">
+        <h2>Two plants, almost a quarter of the power</h2>
+        <p>Seabrook in New Hampshire and Millstone in Connecticut are New England's only nuclear plants. In 2025 they made 23% of the region's electricity.</p>
+        <p>They run nonstop, day and night, in any weather, and they don't put out carbon dioxide while they do it.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="gas" data-layer="map">
+      <div class="step__text">
+        <h2>Gas does most of the work</h2>
+        <p>About <span data-fill="gasCount">100</span> plants here burn natural gas, and in 2025 they made 51% of New England's electricity. That's more than every other source put together.</p>
+        <p>None of that gas comes from New England. It's piped in from other states or shipped in on tankers as liquefied natural gas (LNG).</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="mystic" data-layer="map">
+      <div class="step__text">
+        <h2>The plant next door closed</h2>
+        <p>Mystic Generating Station in Everett, just across the river from Boston, could put out about <span data-fill="mysticMW">1,400</span> MW. It ran on LNG from the import terminal right next to it. It shut down on May 31, 2024.</p>
+        <p>The lights in Boston stayed on. Power just came in over the grid from other plants instead. That's the point of sharing one grid.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="boston" data-layer="map">
+      <div class="step__text">
+        <h2>What Boston makes itself</h2>
+        <p>Not much. Kendall Square Station in Cambridge burns gas and also sends steam to heat buildings. The Medical Area Total Energy Plant powers and heats the hospitals in Longwood.</p>
+        <p>Then there's rooftop solar. The yellow dot adds up all the small systems in Boston into one circle: roughly 39 MW. That's an estimate from a 2020 report, the newest count I could find, so today's number is probably higher. The dashed circle around it is how much Boston's sunniest roofs could hold, about 2,271 MW.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="new" data-layer="map">
+      <div class="step__text">
+        <h2>New power from the ocean and from Quebec</h2>
+        <p>Three big projects started sending power in 2026. Vineyard Wind 1 (806 MW) and Revolution Wind (704 MW) are New England's first large offshore wind farms. The New England Clean Energy Connect line (1,200 MW) brings hydropower from Quebec down to Lewiston, Maine.</p>
+        <p>Projects like these are what the 2050 plan depends on, and none of them was quick or easy to get built.</p>
+      </div>
+    </article>
+
+    <article class="step" data-step="start" data-layer="mix">
+      <div class="step__text">
+        <h2>Start with 2025</h2>
+        <p>Here's 2025 as one bar. Nuclear is on the bottom and gas is on top. All together, New England used about 119 TWh of electricity. A terawatt-hour (TWh) is a billion kilowatt-hours.</p>
+        <p>Next come three paths to 2050. They aren't predictions. They're estimates built from real state plans, to show how much the choices matter. In all three, people use more electricity as heating and cars switch to electric.</p>
+      </div>
+    </article>
+
+    <article class="step step--tall" data-step="trends" data-layer="mix" data-scenario="trends">
+      <div class="step__text">
+        <h2>Path 1: nothing new gets decided</h2>
+        <p>The projects already built keep running, and nothing new gets approved. People still buy heat pumps and EVs, so demand climbs to about 158 TWh by 2050.</p>
+        <p>Wind and solar grow slowly, so gas fills the gap. Its share barely moves, and by 2050 power plants put out more carbon dioxide than they do today.</p>
+        <p class="step__hint">Keep scrolling to move through the years.</p>
+      </div>
+    </article>
+
+    <article class="step step--tall" data-step="plan" data-layer="mix" data-scenario="plan">
+      <div class="step__text">
+        <h2>Path 2: the state plan happens</h2>
+        <p>Massachusetts' 2050 climate plan calls for about 23 GW of offshore wind and 27 GW of solar. This path builds at that pace across New England.</p>
+        <p>Demand almost doubles to 230 TWh, but wind passes gas before 2040 and becomes the biggest source. By 2050, about 89% of the electricity is carbon-free.</p>
+      </div>
+    </article>
+
+    <article class="step step--tall" data-step="fast" data-layer="mix" data-scenario="fast">
+      <div class="step__text">
+        <h2>Path 3: faster than the plan</h2>
+        <p>Same demand as the state plan, but wind and solar get built faster than the plan expects, and a little more hydropower comes from Quebec.</p>
+        <p>Gas drops to about 1% of the yearly total by 2045. It doesn't disappear completely. It's still there for the coldest, calmest days.</p>
+      </div>
+    </article>
+
+    <article class="step step--tall" data-step="co2" data-layer="co2">
+      <div class="step__text">
+        <h2>Same region, very different air</h2>
+        <p>This is the carbon dioxide from power plants in each path. In 2025 it was about <span data-fill="co2Today">25</span> million tons.</p>
+        <p>By 2050, the gap between doing nothing new and going faster than the plan is about <span data-fill="co2Gap">29</span> million tons a year.</p>
+        <p>The decisions that pick the line happen now: new offshore wind contracts, permits, power lines, and how fast homes and cars switch to electric. If you're in college now, you'll be in your forties in 2050.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sandbox wrap" id="try" aria-labelledby="try-heading">
+  <h2 id="try-heading">Try it yourself</h2>
+  <p class="section-lede">Pick a path, then drag the year or press Play.</p>
+
+  <div class="controls">
+    <fieldset class="paths">
+      <legend class="visually-hidden">Path</legend>
+      <label><input type="radio" name="path" value="trends"> <span>Current Trends</span></label>
+      <label><input type="radio" name="path" value="plan" checked> <span>State Plan On Track</span></label>
+      <label><input type="radio" name="path" value="fast"> <span>Accelerated Wind + Solar</span></label>
+    </fieldset>
+
+    <div class="year-control">
+      <label for="year-slider" class="year-control__label">Year <span class="num" id="year-out">2040</span></label>
+      <input type="range" id="year-slider" min="2025" max="2050" step="1" value="2040">
+      <button type="button" class="btn" id="play-button" aria-pressed="false">Play</button>
+    </div>
+  </div>
+
+  <p class="readout" id="readout" aria-live="polite"></p>
+
+  <div class="sandbox__grid">
+    <div class="sandbox__chart" id="sandbox-mix"></div>
+    <aside class="sandbox__side">
+      <p id="path-summary"></p>
+      <h3>What would have to happen</h3>
+      <ul id="path-needs"></ul>
+      <h3>Carbon dioxide from power plants</h3>
+      <div class="sandbox__co2" id="sandbox-co2"></div>
+    </aside>
+  </div>
+
+  <details class="numbers">
+    <summary>See the numbers</summary>
+    <div class="table-scroll">
+      <table id="numbers-table">
+        <caption id="numbers-caption"></caption>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">TWh per year. Gas is what's left after every other source. CO<sub>2</sub> is in millions of metric tons.</p>
+  </details>
+</section>
+
+<section class="explore wrap" id="plants" aria-labelledby="plants-heading">
+  <h2 id="plants-heading">Find any power plant</h2>
+  <p class="section-lede">Click a circle to see what it is. Click the map first if you want to zoom with your scroll wheel.</p>
+
+  <div class="explore__grid">
+    <div class="explore__map-wrap">
+      <div class="explore__buttons">
+        <button type="button" class="btn" id="show-all">Show all of New England</button>
+        <button type="button" class="btn" id="zoom-boston">Zoom to Boston</button>
+      </div>
+      <div class="explore__map" id="explore-map" tabindex="0" aria-label="Interactive map of New England power plants"></div>
+    </div>
+
+    <div class="explore__table">
+      <table id="fuel-table">
+        <caption>Plants on the map compared with what they actually made in 2025</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fuel</th>
+            <th scope="col" class="n">Plants</th>
+            <th scope="col">Share of capacity</th>
+            <th scope="col">Share of 2025 electricity</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <label class="check"><input type="checkbox" id="show-closed"> Show plants that have closed</label>
+      <p class="note">Look at oil: lots of plants that almost never run. Then nuclear: two plants, almost a quarter of the electricity.</p>
+      <p class="note">Solar on the map is only projects of 1 MW or more. Most of New England's solar is on rooftops and too small to show. Imports shows only the two big lines from Quebec. "Other" covers oil, trash, wood, landfill gas, batteries, and pumped storage. Capacity is what each plant can deliver on a summer day, from EIA.</p>
+    </div>
+  </div>
+</section>
+
+<section class="closing wrap" aria-labelledby="closing-heading">
+  <h2 id="closing-heading">What you can do</h2>
+  <p>Boston's goal is to be carbon neutral by 2050. Whether the region gets there depends on choices that are being made now, and a few of them are yours.</p>
+  <ol class="todo">
+    <li><strong>Check your electric bill.</strong> If you live in Boston and it says Boston Community Choice Electricity, your default plan is 45% Massachusetts Class I renewable: the 30% the state requires plus 15% the city adds. You can opt up to 100% renewable.</li>
+    <li><strong>Show up.</strong> When a solar farm, wind project, or power line is proposed near you, there's a local hearing. That's where projects get approved or stuck.</li>
+    <li><strong>Send this page to someone.</strong> Make them guess first.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Made by Austin for ENVS 3340: Alternative Energy, Fall 2026.</p>
+    <p>Data from ISO New England, the U.S. Energy Information Administration (EIA-860M, October 2026), the Commonwealth of Massachusetts, and the City of Boston. The 2050 paths are my own estimates built from published targets. <a href="sources.html">Every source and how the paths were built</a>.</p>
+  </div>
+</footer>
+
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="lib/d3.min.js"></script>
+<script src="lib/plot.min.js"></script>
+<script src="lib/scrollama.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "about": "Three paths for New England's electricity, 2025 to 2050. These are estimates built from published targets, not forecasts. Values are TWh per year at milestone years; the site fills in the years between with straight lines. Gas is not stored: it is demand minus everything else, never below zero. 'bio' is trash (refuse) plus wood. See sources.html for where each number comes from.",
+  "units": "TWh per year",
+  "years": [2025, 2030, 2035, 2040, 2045, 2050],
+  "co2": {
+    "gas_t_per_mwh": 0.3924,
+    "gas_note": "ISO-NE emission factor for natural gas: 0.00654 metric tons of CO2 per MW-minute, times 60 minutes.",
+    "oil_t_per_mwh": 0.8,
+    "oil_note": "Approximation for oil-fired plants. Trash and wood are left out of the CO2 total."
+  },
+  "scenarios": [
+    {
+      "id": "trends",
+      "name": "Current Trends",
+      "short": "nothing new gets decided",
+      "color": "#f47230",
+      "summary": "Projects already being built, like Vineyard Wind, Revolution Wind and the NECEC line, come online, and then nothing else gets approved. People keep buying heat pumps and EVs, so demand grows. Gas fills the gap, and by 2050 power plants put out more carbon dioxide than they do today.",
+      "needs": [
+        "Nothing new. This is what happens if new offshore wind contracts, permits, and power lines stay stuck.",
+        "Millstone gets its reactor licenses extended. Seabrook is already licensed to 2050.",
+        "Gas pipelines and LNG keep up with growing demand on the coldest days."
+      ],
+      "milestones": {
+        "demand":  [119, 130, 138, 145, 152, 158],
+        "nuclear": [27.6, 27.6, 27.6, 27.6, 27.6, 27.6],
+        "imports": [8.1, 15, 15, 15, 15, 15],
+        "hydro":   [7.1, 7.1, 7.1, 7.1, 7.1, 7.1],
+        "wind":    [4.6, 10.5, 12, 13.5, 15, 16],
+        "solar":   [4.8, 6.5, 8, 10, 12, 14],
+        "bio":     [4.6, 4.5, 4.4, 4.3, 4.3, 4.3],
+        "oil":     [1.1, 1.0, 1.0, 1.0, 1.0, 1.0],
+        "other":   [0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+      }
+    },
+    {
+      "id": "plan",
+      "name": "State Plan On Track",
+      "short": "Massachusetts hits its 2050 plan",
+      "color": "#257de0",
+      "summary": "Massachusetts builds what its 2050 Clean Energy and Climate Plan calls for: about 23 GW of offshore wind and about 27 GW of solar. Demand nearly doubles because heating and cars switch to electricity. Gas is still used on the hardest days, but carbon dioxide from power plants falls by about two-thirds.",
+      "needs": [
+        "States sign new offshore wind contracts again and the projects get federal permits.",
+        "Faster approvals for wind farms, solar farms, and the power lines that connect them.",
+        "Batteries and other storage to cover calm nights and cloudy weeks.",
+        "Heat pumps and EVs spread to most homes, and Millstone gets its reactor licenses extended."
+      ],
+      "milestones": {
+        "demand":  [119, 135, 155, 180, 205, 230],
+        "nuclear": [27.6, 27.6, 27.6, 27.6, 27.6, 27.6],
+        "imports": [8.1, 15, 15, 15, 15, 15],
+        "hydro":   [7.1, 7.1, 7.1, 7.1, 7.1, 7.1],
+        "wind":    [4.6, 13, 30, 55, 80, 105],
+        "solar":   [4.8, 10, 18, 28, 39, 50],
+        "bio":     [4.6, 4.3, 4.0, 3.6, 3.3, 3.0],
+        "oil":     [1.1, 0.6, 0.3, 0.1, 0, 0],
+        "other":   [0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+      }
+    },
+    {
+      "id": "fast",
+      "name": "Accelerated Wind + Solar",
+      "short": "we go faster than the plan",
+      "color": "#00b894",
+      "summary": "Same growth in demand as the state plan, but wind and solar get built faster than the plan expects, and a little more power comes in from Quebec. By the mid-2040s gas is almost gone from the yearly total and power plant carbon dioxide drops below a million tons a year.",
+      "needs": [
+        "Several big offshore wind farms start construction every few years from 2030 on.",
+        "Permits for solar, wind, and transmission take months instead of years.",
+        "Much more storage, plus new lines to bring in extra hydropower from Quebec.",
+        "Heat pumps and EVs spread quickly, and Millstone gets its reactor licenses extended."
+      ],
+      "milestones": {
+        "demand":  [119, 135, 155, 180, 205, 230],
+        "nuclear": [27.6, 27.6, 27.6, 27.6, 27.6, 27.6],
+        "imports": [8.1, 15, 16, 17, 18, 18],
+        "hydro":   [7.1, 7.1, 7.1, 7.1, 7.1, 7.1],
+        "wind":    [4.6, 16, 42, 75, 95, 114],
+        "solar":   [4.8, 13, 27, 42, 52, 59],
+        "bio":     [4.6, 4.0, 3.5, 3.0, 2.5, 2.0],
+        "oil":     [1.1, 0.5, 0.2, 0, 0, 0],
+        "other":   [0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+      }
+    }
+  ]
+}

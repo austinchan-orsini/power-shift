@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power Shift Sources</title>
+  <meta name="description" content="Every source behind Power Shift, and how the three 2050 paths were built.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="sources wrap">
+  <a class="wordmark-small" href="index.html">Power Shift</a>
+  <h1>Sources and method</h1>
+  <p>Every number on the site comes from one of the sources below. I checked each one in December 2026. Where a number is my own estimate, it says so.</p>
+
+  <h2>Today's electricity mix</h2>
+  <ul>
+    <li>ISO New England, <a href="https://isonewswire.com/2026/02/12/iso-ne-publishes-amounts-sources-of-electric-energy-used-to-meet-demand-in-2025/">"ISO-NE publishes amounts, sources of electric energy used to meet demand in 2025"</a>, Feb. 12, 2026. Source of the 2025 mix: natural gas 60,447 GWh (51%), nuclear 27,620 GWh (23%), net imports 8,146 GWh (7%), hydro 7,060 GWh (6%), solar 4,836 GWh (4%), wind 4,618 GWh (4%), plus refuse, wood, oil, landfill gas, coal and smaller sources. These numbers are preliminary.</li>
+    <li>ISO New England, <a href="https://www.iso-ne.com/about/key-stats/resource-mix">Resource Mix</a>. Background on how the grid's mix is counted.</li>
+    <li><strong>Why the total is "about 119 TWh":</strong> ISO-NE's official total for 2025 (net energy for load) is 117,744 GWh. The sources in its table add up to a bit more, because ISO-NE subtracts the electricity used to charge pumped storage and batteries. The guess bar and the fuel table use ISO-NE's own percentages. The 2025 starting point of the scenarios uses the sum of the sources, about 119 TWh.</li>
+    <li>ISO-NE's totals don't include rooftop (behind-the-meter) solar. That power gets used where it's made, so the grid sees it as lower demand instead.</li>
+    <li>ISO New England, <a href="https://isonewswire.com/2025/11/12/iso-express-chart-estimates-power-system-carbon-emissions-in-real-time/">"ISO Express chart estimates power system carbon emissions in real time"</a>, Nov. 12, 2025. Emission factor for natural gas: 0.00654 metric tons of CO<sub>2</sub> per megawatt per minute.</li>
+  </ul>
+
+  <h2>Power plant map</h2>
+  <ul>
+    <li>U.S. Energy Information Administration, <a href="https://www.eia.gov/electricity/data/eia860m/">EIA-860M Monthly Update to the Annual Electric Generator Report</a>, October 2026 edition (the newest available in December 2026). Every generator of 1 MW or more in the six New England states, grouped into plants. Circle size uses each plant's net summer capacity, which is what it can deliver on a hot day. Closed plants shown are those whose last units closed in 2014 or later. The script that builds the map data is <a href="scripts/build_plants.py">scripts/build_plants.py</a>, and its output is <a href="data/plants.geojson">data/plants.geojson</a>.</li>
+    <li>State outlines: <a href="https://github.com/PublicaMundi/MappingAPI">PublicaMundi MappingAPI</a> us-states.json (public domain), cut down to New England in <a href="data/new-england.geojson">data/new-england.geojson</a>.</li>
+    <li>Map tiles: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. When a CARTO key is set in the code, the light, label-free basemap is &copy; <a href="https://carto.com/attributions">CARTO</a>.</li>
+  </ul>
+
+  <h3>Hand updates to the EIA data</h3>
+  <ul>
+    <li><strong>Mystic Generating Station (Everett, Mass.)</strong>: closed May 31, 2024, and ran on LNG from the Everett terminal next door. <a href="https://www.constellationenergy.com/about/locations/mystic-generating-station.html">Constellation</a>, <a href="https://www.eia.gov/todayinenergy/detail.php?id=62404">EIA Today in Energy</a>. EIA-860M lists the closing month as June 2024. Its last two units had about 1,415 MW of net summer capacity (EIA-860M).</li>
+    <li><strong>Merrimack Station (Bow, N.H.)</strong>: New England's last coal plant. Its owner stopped commercial operation of the coal units on Sept. 12, 2025, keeping two small kerosene turbines for peak demand. <a href="https://www.wbur.org/news/2025/10/07/new-hampshire-coal-power-plant-stops-merrimack-station">WBUR</a>, <a href="https://www.nhpr.org/nh-news/2025-10-06/new-englands-last-coal-plant-has-stopped-operating-according-to-its-owners">NHPR</a>. EIA-860M (October 2026) still lists one coal unit as operating, so the script marks the coal units closed by hand.</li>
+    <li><strong>Schiller Station (Portsmouth, N.H.)</strong>: coal and wood units retired in October 2025 (EIA-860M), under the settlement described by <a href="https://www.nhpr.org/nh-news/2024-03-27/new-englands-last-coal-plants-will-close-by-2028">NHPR</a>. One small jet-fuel turbine is still listed as operating.</li>
+    <li><strong>Vineyard Wind 1</strong>: 806 MW, 62 turbines about 15 miles south of Martha's Vineyard, fully operating Oct. 29, 2026. <a href="https://www.bostonglobe.com/2026/11/09/business/vineyard-revolution-online-energy-offshore-wind-farm/">Boston Globe</a>, <a href="https://wbur.org/news/2026/11/06/vineyard-wind-fully-running-offshore-wind-massachusetts">WBUR</a>. EIA-860M lists 800 MW.</li>
+    <li><strong>Revolution Wind</strong>: 704 MW off Rhode Island (400 MW to Rhode Island, 304 MW to Connecticut), full commercial operation announced Nov. 5, 2026. <a href="https://www.wbur.org/news/2026/11/05/revolution-wind-full-power-orsted">WBUR</a>, <a href="https://www.offshorewind.biz/2026/11/05/revolution-wind-fully-commissioned-supplying-power-to-rhode-island-and-connecticut">offshoreWIND.biz</a>. EIA-860M lists 715 MW.</li>
+    <li><strong>New England Clean Energy Connect (NECEC)</strong>: 1,200 MW line from the Quebec border to Lewiston, Maine, in commercial operation since Jan. 16, 2026. <a href="https://www.eia.gov/todayinenergy/detail.php?id=67105">EIA Today in Energy</a>, <a href="https://www.maine.gov/governor/mills/news/governor-mills-welcomes-completion-new-england-clean-energy-connect-project-2026-01-16">Office of Gov. Mills</a>. The map point is placed near the Lewiston converter and is approximate.</li>
+    <li><strong>Hydro-Qu&eacute;bec Phase II line</strong>: a direct-current line from James Bay, Quebec, ending at the Sandy Pond converter in Ayer, Mass., rated 2,000 MW. <a href="https://hydroquebec.com/clean-energy-provider/markets/new-england.html">Hydro-Qu&eacute;bec</a>, <a href="https://www.hitachienergy.com/news-and-events/customer-stories/quebec-new-england">Hitachi Energy</a>. The map point's location is approximate.</li>
+    <li><strong>Kendall Square Station</strong> makes electricity and steam for district heating in Cambridge and Boston: <a href="https://www.vicinityenergy.us/blog/our-history-vicinity-energy-in-kendall-square/">Vicinity Energy</a>. <strong>Medical Area Total Energy Plant</strong> makes electricity, steam and chilled water for the Longwood Medical Area: <a href="https://www.matep.com/about-us-1/history/">MATEP</a>.</li>
+    <li>Seabrook's operating license runs to March 2050: <a href="https://www.nhpr.org/post/regulators-allow-seabrook-nuclear-plant-run-through-2050">NHPR</a>. Millstone's owner plans to apply for license renewal: <a href="https://www.nrc.gov/reactors/operating/licensing/renewal/subsequent-license-renewal.html">U.S. NRC</a>.</li>
+  </ul>
+
+  <h2>Boston</h2>
+  <ul>
+    <li>City of Boston, <a href="https://www.boston.gov/bcce">Boston Community Choice Electricity</a>, and the <a href="https://www.boston.gov/sites/default/files/file/2026/06/March%202026_Consumer%20Notification%20Letter%20-%20LP.pdf">March 2026 consumer notification letter</a>. The default plan is 45% Massachusetts Class I renewable (30% state requirement plus 15% added by the city), and customers can opt up to 100%.</li>
+    <li>City of Boston, <a href="https://www.boston.gov/departments/environment/bostons-2030-climate-action-plan-executive-summary">2030 Climate Action Plan</a>. Boston's goal is carbon neutrality by 2050.</li>
+    <li>Rooftop solar potential, about 2,271 MW of high-yield rooftop space: <a href="https://mapdwell.com/en/news/12-press-release-mapdwell-releases-solar-system-for-boston">Mapdwell, Solar System for Boston</a> (2014).</li>
+    <li>Installed solar in Boston, about 38.6 MW, is an <strong>estimate</strong>. It comes from Environment America's <a href="https://environmentamerica.org/center/resources/shining-cities-2020/">Shining Cities 2020</a> report, as quoted on a <a href="https://web.archive.org/web/20250417144614/https://us.sunpower.com/home-solar/states/massachusetts/boston">SunPower page (archived copy)</a>. That report counted solar through the end of 2019. I couldn't find a newer official count for the city, so today's number is probably higher.</li>
+  </ul>
+
+  <h2>How the 2050 paths were built</h2>
+  <ul>
+    <li>Massachusetts, <a href="https://www.mass.gov/info-details/massachusetts-clean-energy-and-climate-plan-for-2050">Clean Energy and Climate Plan for 2050</a> (2022). The plan's modeling calls for about 23 GW of offshore wind, roughly 60% of the state's electricity, by 2050: <a href="https://www.boem.gov/renewable-energy/state-activities/massachusettsgomtaskforce">Massachusetts presentation to BOEM's Gulf of Maine task force</a> (May 2022). About 27 GW of solar by 2050: <a href="https://www.vhb.com/globalassets/viewpoints/whitepaper/ma-clean-energy-targets/ma-clean-energy-targets-whitepaper.pdf">VHB, "Massachusetts' Clean Energy Targets"</a> (2024). I couldn't open the plan PDF itself from mass.gov, so these two figures are cited through documents that quote it.</li>
+    <li>ISO New England's 2025 forecast (CELT) expected yearly electricity use to grow about 11% from 2025 to 2034, mostly from heat pumps and EVs: <a href="https://www.publicpower.org/periodical/article/new-england-grid-operator-sees-regions-annual-electricity-consumption-increasing-about-11-over-next">American Public Power Association</a>. The 2026 forecast lowered that to about 9% over ten years.</li>
+    <li>ISO New England, <a href="https://www.iso-ne.com/static-assets/documents/100027/2024-economic-studies-webinar.pdf">2024 Economic Study</a> ("New England's Evolving Grid"), for background on what a much more electric New England could look like.</li>
+  </ul>
+
+  <h2>Method</h2>
+  <p>The three paths are my own estimates built from the published targets above. They are not forecasts. The idea is to show how far apart the outcomes are depending on what gets decided, not to predict one of them.</p>
+  <ol>
+    <li><strong>Milestones.</strong> For each path I set how much electricity (in TWh per year) each source makes in 2025, 2030, 2035, 2040, 2045 and 2050, plus total demand. All three start from the ISO-NE 2025 numbers. All three assume Seabrook and Millstone keep running and NECEC delivers from 2026 on. The numbers are in <a href="data/scenarios.json">data/scenarios.json</a>.</li>
+    <li><strong>Years in between.</strong> The site draws a straight line between milestones. For example, 2032 sits two-fifths of the way from the 2030 value to the 2035 value.</li>
+    <li><strong>Gas is whatever is left.</strong> Gas isn't set ahead of time. It's demand minus every other source, and never less than zero. That's roughly how the real grid works: gas plants ramp up to cover whatever the other sources don't.</li>
+    <li><strong>Carbon-free</strong> means nuclear, hydro, wind, solar and imports, divided by the total.</li>
+    <li><strong>CO<sub>2</sub>.</strong> Gas TWh times 0.3924 metric tons per MWh (ISO-NE's 0.00654 tons per MW-minute, times 60), plus oil TWh times 0.8 tons per MWh. The oil factor is my approximation. Trash and wood are left out of the CO<sub>2</sub> total. Because 1 TWh is a million MWh, the result is in millions of metric tons.</li>
+    <li><strong>Imports</strong> are counted as carbon-free because most of them are Quebec hydropower. ISO-NE doesn't assign a fuel to imported power, so this is a simplification.</li>
+  </ol>
+  <p>Checks: with these rules, 2025 comes out to about 51% gas, 44% carbon-free and 24.6 million tons of CO<sub>2</sub> in all three paths. In 2050, Current Trends is about 46% gas and 29.2 million tons, the State Plan path is 89% carbon-free and 8.5 million tons, and the Accelerated path is 0.6 million tons.</p>
+
+  <h2>Tools</h2>
+  <p>Built with <a href="https://leafletjs.com">Leaflet</a>, <a href="https://observablehq.com/plot/">Observable Plot</a> and <a href="https://d3js.org">d3</a>, and <a href="https://github.com/russellsamora/scrollama">Scrollama</a>. Fonts: Barlow Condensed and Source Serif 4, under the SIL Open Font License.</p>
+
+  <p><a href="index.html">Back to Power Shift</a></p>
+</main>
+</body>
+</html>
