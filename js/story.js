@@ -8,7 +8,7 @@ import {
 } from "./plants.js";
 import { mixChart, co2Chart } from "./charts.js";
 import { getScenarios, getScenario, rowFor, START, END } from "./model.js";
-import { FUEL } from "./fuels.js";
+import { FUEL, FUELS } from "./fuels.js";
 
 const SEABROOK = "6115", MILLSTONE = "566", MYSTIC = "1588-closed";
 const KENDALL = "1595", MATEP = "10883";
@@ -39,6 +39,7 @@ export function initStory({ plants, states }) {
   const co2El = document.getElementById("story-co2");
   mixEl.classList.add("chart");
   co2El.classList.add("chart");
+  buildKey(document.getElementById("stage-key"));
 
   // ---------- Map ----------
   const map = makeMap(document.getElementById("story-map"), {
@@ -179,3 +180,12 @@ export function initStory({ plants, states }) {
 }
 
 const pct = (x) => `${Math.round(x * 100)}%`;
+
+// Fuel key for the story map, so readers can tell the circle colors apart.
+// Gas goes first because it's the color the story talks about most.
+function buildKey(el) {
+  const order = ["gas", "nuclear", "hydro", "imports", "wind", "solar", "other"];
+  const items = order.map((k) => `<li><span class="dot" style="background:${FUEL[k].color}"></span>${FUEL[k].label}</li>`);
+  items.push(`<li><span class="dot dot--closed"></span>Closed</li>`);
+  el.innerHTML = items.join("");
+}

@@ -196,6 +196,7 @@ sub { font-size: 0.7em; }
 
 .guess__actions { margin-top: 1.5rem; }
 .guess__result { margin-top: 1.25rem; font-size: 1.25rem; min-height: 2em; }
+.guess__next { display: block; margin-top: 1rem; font-family: var(--display); font-weight: 600; font-size: 1.375rem; }
 
 /* ---------- Scroll story ---------- */
 
@@ -257,6 +258,22 @@ sub { font-size: 0.7em; }
 .story__stage[data-layer="mix"] .stage__caption,
 .story__stage[data-layer="co2"] .stage__caption { opacity: 1; }
 .stage__year { font-size: 4rem; font-weight: 700; line-height: 0.95; }
+
+/* Fuel key, shown only while the story map is on the stage. */
+.stage__key {
+  position: absolute; left: 1rem; bottom: 1rem; z-index: 1000;
+  display: flex; flex-wrap: wrap; gap: 0.2rem 0.85rem;
+  max-width: calc(100% - 2rem);
+  margin: 0; padding: 0.4rem 0.6rem;
+  list-style: none;
+  background: rgba(247, 249, 250, 0.92);
+  border: 1px solid var(--line);
+  font-family: var(--display); font-weight: 500; font-size: 0.95rem;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+.story__stage[data-layer="map"] .stage__key { opacity: 1; visibility: visible; transition: opacity 0.5s ease, visibility 0s; }
+.stage__key li { display: flex; align-items: center; gap: 0.3rem; }
 .stage__line { font-size: 1.375rem; font-weight: 500; line-height: 1.2; }
 
 /* ---------- Charts ---------- */
@@ -416,6 +433,9 @@ th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; }
   .stage__caption { top: 0.75rem; left: 1rem; right: 1rem; }
   .stage__year { font-size: 2.5rem; }
   .stage__line { font-size: 1.05rem; }
+  /* Stage is only half the screen here, so keep the key small and up top. */
+  .stage__key { top: 0.5rem; bottom: auto; left: 0.5rem; max-width: calc(100% - 1rem); gap: 0.1rem 0.6rem; padding: 0.3rem 0.45rem; font-size: 0.8rem; }
+  .stage__key .dot { width: 0.6rem; height: 0.6rem; }
 
   .sandbox__grid, .explore__grid { grid-template-columns: minmax(0, 1fr); }
   .explore__table table { font-size: 0.95rem; }

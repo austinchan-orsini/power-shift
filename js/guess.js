@@ -64,7 +64,9 @@ export function initGuess() {
     fill.hidden = revealed;
     value.textContent = revealed ? `Your guess: ${guess}%` : `${guess}%`;
     button.textContent = revealed ? "Guess again" : "Check my guess";
-    result.innerHTML = revealed ? `${feedback(guess, answer)} ${slices()}` : "";
+    result.innerHTML = revealed
+      ? `${feedback(guess, answer)} ${slices()}<span class="guess__next">Keep scrolling to see where it all comes from <span aria-hidden="true">↓</span></span>`
+      : "";
     if (!revealed) bar.focus();
   });
 
